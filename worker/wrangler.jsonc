@@ -6,7 +6,7 @@
   "vars": {
     "SUPABASE_URL": "https://mxjvqaraxdbreygchpob.supabase.co",
     "SUPABASE_ANON_KEY": "sb_publishable_KsmJMu9HeflCTXqWWtdRkQ_eqz7hoSE",
-    "GEMINI_MODEL": "gemini-2.5-flash",
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
     "RESEND_FROM_EMAIL": "MailStudio <onboarding@resend.dev>",
     "ALLOWED_ORIGINS": "http://localhost:5173,https://mailstudio-web.pages.dev"
   },

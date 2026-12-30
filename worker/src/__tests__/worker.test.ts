@@ -7,7 +7,7 @@ import type { WorkerEnv } from "../lib/types";
 
 const baseEnv: WorkerEnv = {
   GEMINI_API_KEY: "test-gemini-key",
-  GEMINI_MODEL: "gemini-2.5-flash",
+  GEMINI_MODEL: "gemini-3.5-flash-lite",
   RESEND_API_KEY: "re_test_key",
   RESEND_FROM_EMAIL: "MailStudio <onboarding@resend.dev>",
   SUPABASE_URL: "https://example.supabase.co",
@@ -114,7 +114,7 @@ describe("MailStudio Worker API", () => {
       baseEnv
     );
     expect(result.text).toContain("Subject: Quick Hello");
-    expect(result.model).toBe("gemini-2.5-flash");
+    expect(result.model).toBe("gemini-3.5-flash-lite");
     expect(result.promptTokens).toBe(18);
     expect(result.outputTokens).toBe(14);
   });

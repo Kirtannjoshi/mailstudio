@@ -2,7 +2,7 @@
 # NEVER commit `.dev.vars`. In production, set these via `wrangler secret put <NAME>`.
 
 GEMINI_API_KEY=your_gemini_api_key_here
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 RESEND_API_KEY=re_your_resend_api_key_here
 RESEND_FROM_EMAIL=MailStudio <onboarding@resend.dev>
 SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co

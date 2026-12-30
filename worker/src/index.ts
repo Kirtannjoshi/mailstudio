@@ -91,7 +91,7 @@ app.get("/api/health", (c) => {
     features: {
       supabaseConfigured: Boolean(c.env.SUPABASE_URL && c.env.SUPABASE_ANON_KEY),
       geminiConfigured: Boolean(c.env.GEMINI_API_KEY),
-      geminiModel: (c.env.GEMINI_MODEL || "gemini-2.5-flash").trim(),
+      geminiModel: (c.env.GEMINI_MODEL || "gemini-3.5-flash-lite").trim(),
       resendConfigured: Boolean(c.env.RESEND_API_KEY),
     },
   });
@@ -588,7 +588,7 @@ app.get("/api/usage", async (c) => {
     cacheHitRate,
     promptTokens,
     outputTokens,
-    model: (c.env.GEMINI_MODEL || "gemini-2.5-flash").trim(),
+    model: (c.env.GEMINI_MODEL || "gemini-3.5-flash-lite").trim(),
   });
 });
 

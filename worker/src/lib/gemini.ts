@@ -2,7 +2,7 @@ import { getCachedJson, putCachedJson, sha256Hex } from "./cache";
 import type { WorkerEnv } from "./types";
 import type { AiRequestInput } from "./validation";
 
-const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
+const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 const AI_CACHE_TTL_SECONDS = 3600; // 1 hour cache for identical prompts
 
 export interface GeminiResult {
@@ -127,8 +127,19 @@ export async function callGemini(
   }
 
   if (!response.ok) {
+    const errBody = (await response.json().catch(() => ({}))) as GeminiApiResponse;
+    const upstreamMsg = errBody.error?.message?.trim() ?? "";
+    console.error(
+      JSON.stringify({
+        level: "error",
+        service: "gemini",
+        model,
+        status: response.status,
+        message: upstreamMsg,
+      })
+    );
     throw new GeminiServiceError(
-      `Gemini API request failed with status ${response.status}.`,
+      upstreamMsg || `Gemini API request failed with status ${response.status}.`,
       502,
       "UPSTREAM_ERROR"
     );
