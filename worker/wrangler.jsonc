@@ -8,7 +8,7 @@
     "SUPABASE_ANON_KEY": "sb_publishable_KsmJMu9HeflCTXqWWtdRkQ_eqz7hoSE",
     "GEMINI_MODEL": "gemini-2.5-flash",
     "RESEND_FROM_EMAIL": "MailStudio <onboarding@resend.dev>",
-    "ALLOWED_ORIGINS": "http://localhost:5173"
+    "ALLOWED_ORIGINS": "http://localhost:5173,https://mailstudio-web.pages.dev"
   },
   "observability": {
     "enabled": true,
