@@ -1,0 +1,21 @@
+{
+  "name": "mailstudio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free-tier optimized AI email studio built with React/Vite (Cloudflare Pages), Hono (Cloudflare Workers), Supabase, Gemini AI, and Resend.",
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:worker": "npm --prefix worker run dev",
+    "build": "npm --prefix frontend run build",
+    "build:worker": "npm --prefix worker run build",
+    "typecheck": "npm --prefix frontend run typecheck && npm --prefix worker run typecheck",
+    "test": "npm --prefix worker test",
+    "install:all": "npm --prefix frontend install && npm --prefix worker install"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "supabase": "^3.8.0"
+  }
+}

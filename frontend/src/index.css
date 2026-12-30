@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  --ms-bg: #fafafa;
+  --ms-bg-image: none;
+  --ms-surface: #ffffff;
+  --ms-surface-alt: #f4f4f5;
+  --ms-text: #171717;
+  --ms-text-secondary: #525252;
+  --ms-text-muted: #737373;
+  --ms-border: rgba(23, 23, 23, 0.08);
+  --ms-border-strong: rgba(23, 23, 23, 0.14);
+  --ms-accent: #1d4ed8;
+  --ms-accent-hover: #1e40af;
+  --ms-primary-btn: #171717;
+  --ms-primary-btn-hover: #262626;
+  --ms-primary-btn-text: #ffffff;
+}
+
+/* Dusty — soft muted slate/graphite gradient (calm editorial tone) */
+[data-theme="dusty"] {
+  --ms-bg: #26262a;
+  --ms-bg-image: linear-gradient(180deg, #2d2d32 0%, #232327 55%, #1f1f23 100%);
+  --ms-surface: #2e2e33;
+  --ms-surface-alt: #37373d;
+  --ms-text: #ececef;
+  --ms-text-secondary: #b4b4bc;
+  --ms-text-muted: #8f8f99;
+  --ms-border: rgba(236, 236, 239, 0.09);
+  --ms-border-strong: rgba(236, 236, 239, 0.16);
+  --ms-accent: #60a5fa;
+  --ms-accent-hover: #3b82f6;
+  --ms-primary-btn: #ececef;
+  --ms-primary-btn-hover: #d8d8de;
+  --ms-primary-btn-text: #18181b;
+}
+
+/* Dark — deep neutral graphite */
+[data-theme="dark"] {
+  --ms-bg: #141415;
+  --ms-bg-image: none;
+  --ms-surface: #19191b;
+  --ms-surface-alt: #232325;
+  --ms-text: #ededed;
+  --ms-text-secondary: #a1a1a6;
+  --ms-text-muted: #85858b;
+  --ms-border: rgba(237, 237, 237, 0.08);
+  --ms-border-strong: rgba(237, 237, 237, 0.15);
+  --ms-accent: #60a5fa;
+  --ms-accent-hover: #3b82f6;
+  --ms-primary-btn: #ededed;
+  --ms-primary-btn-hover: #d4d4d8;
+  --ms-primary-btn-text: #141415;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--ms-bg);
+    background-image: var(--ms-bg-image);
+    background-attachment: fixed;
+    color: var(--ms-text);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 180ms var(--ease-ui), color 180ms var(--ease-ui);
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ms-accent);
+    outline-offset: 2px;
+  }
+
+  select option {
+    background-color: var(--ms-surface);
+    color: var(--ms-text);
+  }
+}
+
+/* Remap the light graphite utility palette cleanly for Dusty & Dark themes */
+[data-theme="dusty"] .bg-\[\#fafafa\],
+[data-theme="dark"] .bg-\[\#fafafa\] {
+  background-color: var(--ms-bg);
+  background-image: var(--ms-bg-image);
+}
+
+[data-theme="dusty"] .bg-white,
+[data-theme="dark"] .bg-white,
+[data-theme="dusty"] .bg-white\/95,
+[data-theme="dark"] .bg-white\/95 {
+  background-color: var(--ms-surface);
+}
+
+[data-theme="dusty"] .bg-\[\#f4f4f5\],
+[data-theme="dark"] .bg-\[\#f4f4f5\] {
+  background-color: var(--ms-surface-alt);
+}
+
+[data-theme="dusty"] .hover\:bg-\[\#f4f4f5\]:hover,
+[data-theme="dark"] .hover\:bg-\[\#f4f4f5\]:hover,
+[data-theme="dusty"] .hover\:bg-\[\#f4f4f5\]\/60:hover,
+[data-theme="dark"] .hover\:bg-\[\#f4f4f5\]\/60:hover,
+[data-theme="dusty"] .hover\:bg-\[\#fafafa\]:hover,
+[data-theme="dark"] .hover\:bg-\[\#fafafa\]:hover {
+  background-color: var(--ms-surface-alt);
+}
+
+[data-theme="dusty"] .text-\[\#171717\],
+[data-theme="dark"] .text-\[\#171717\] {
+  color: var(--ms-text);
+}
+
+[data-theme="dusty"] .hover\:text-\[\#171717\]:hover,
+[data-theme="dark"] .hover\:text-\[\#171717\]:hover {
+  color: var(--ms-text);
+}
+
+[data-theme="dusty"] .text-\[\#525252\],
+[data-theme="dark"] .text-\[\#525252\] {
+  color: var(--ms-text-secondary);
+}
+
+[data-theme="dusty"] .text-\[\#737373\],
+[data-theme="dark"] .text-\[\#737373\] {
+  color: var(--ms-text-muted);
+}
+
+[data-theme="dusty"] .placeholder\:text-\[\#737373\]\/60::placeholder,
+[data-theme="dark"] .placeholder\:text-\[\#737373\]\/60::placeholder,
+[data-theme="dusty"] .placeholder\:text-\[\#737373\]\/70::placeholder,
+[data-theme="dark"] .placeholder\:text-\[\#737373\]\/70::placeholder {
+  color: var(--ms-text-muted);
+}
+
+[data-theme="dusty"] .border-\[\#171717\]\/8,
+[data-theme="dark"] .border-\[\#171717\]\/8,
+[data-theme="dusty"] .divide-\[\#171717\]\/8 > :not(:first-child),
+[data-theme="dark"] .divide-\[\#171717\]\/8 > :not(:first-child) {
+  border-color: var(--ms-border);
+}
+
+[data-theme="dusty"] .border-\[\#171717\]\/10,
+[data-theme="dark"] .border-\[\#171717\]\/10,
+[data-theme="dusty"] .border-\[\#171717\]\/12,
+[data-theme="dark"] .border-\[\#171717\]\/12 {
+  border-color: var(--ms-border-strong);
+}
+
+[data-theme="dusty"] .bg-\[\#171717\],
+[data-theme="dark"] .bg-\[\#171717\] {
+  background-color: var(--ms-primary-btn);
+  color: var(--ms-primary-btn-text);
+}
+
+[data-theme="dusty"] .hover\:bg-\[\#262626\]:hover,
+[data-theme="dark"] .hover\:bg-\[\#262626\]:hover {
+  background-color: var(--ms-primary-btn-hover);
+}
+
+[data-theme="dusty"] .bg-\[\#1d4ed8\],
+[data-theme="dark"] .bg-\[\#1d4ed8\] {
+  background-color: #2563eb;
+}
+
+[data-theme="dusty"] .text-\[\#1d4ed8\],
+[data-theme="dark"] .text-\[\#1d4ed8\] {
+  color: var(--ms-accent);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 320ms var(--ease-ui) both;
+}

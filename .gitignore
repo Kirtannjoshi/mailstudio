@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+worker/node_modules/
+
+# Build outputs
+dist/
+frontend/dist/
+worker/dist/
+.wrangler/
+worker/.wrangler/
+
+# Environment & Secrets (NEVER commit these)
+.env
+.env.*
+!.env.example
+.dev.vars
+worker/.dev.vars
+!worker/.dev.vars.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+

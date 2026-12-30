@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mailstudio-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-07-18",
+  "vars": {
+    "SUPABASE_URL": "https://mxjvqaraxdbreygchpob.supabase.co",
+    "SUPABASE_ANON_KEY": "sb_publishable_KsmJMu9HeflCTXqWWtdRkQ_eqz7hoSE",
+    "GEMINI_MODEL": "gemini-2.5-flash",
+    "RESEND_FROM_EMAIL": "MailStudio <onboarding@resend.dev>",
+    "ALLOWED_ORIGINS": "http://localhost:5173"
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  }
+}
+
