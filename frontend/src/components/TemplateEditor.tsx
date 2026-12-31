@@ -390,36 +390,39 @@ export function TemplateEditor({ template, onBack, onSaved }: TemplateEditorProp
                 ))}
               </div>
             </div>
-          </div>
 
-          {/* Dynamic placeholders */}
-          {detectedVars.length > 0 && (
-            <div className="rounded-xl border border-[#171717]/8 bg-white p-5">
-              <div className="mb-3 flex items-center justify-between">
-                <h2 className="text-[14px] font-medium text-[#171717]">Sample values</h2>
-                <span className="font-mono text-[11px] tabular-nums text-[#737373]">
-                  {detectedVars.length} vars
-                </span>
+            {/* Inline sample values — merged into the same card */}
+            {detectedVars.length > 0 && (
+              <div className="border-t border-[#171717]/8 pt-4">
+                <div className="mb-2.5 flex items-center justify-between">
+                  <span className="text-[12px] font-medium text-[#525252]">Sample values</span>
+                  <span className="font-mono text-[11px] tabular-nums text-[#737373]">
+                    {detectedVars.length} vars
+                  </span>
+                </div>
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  {detectedVars.map((key) => (
+                    <div key={key} className="flex items-center gap-2">
+                      <label
+                        className="w-28 shrink-0 truncate font-mono text-[11px] text-[#737373]"
+                        title={`{{${key}}}`}
+                      >
+                        {`{{${key}}}`}
+                      </label>
+                      <input
+                        value={sampleValues[key] ?? ""}
+                        onChange={(e) =>
+                          setSampleValues((prev) => ({ ...prev, [key]: e.target.value }))
+                        }
+                        placeholder={key}
+                        className="h-8 min-w-0 flex-1 rounded-lg border border-[#171717]/12 bg-white px-2.5 text-[13px] text-[#171717] focus:border-[#1d4ed8] focus:outline-none"
+                      />
+                    </div>
+                  ))}
+                </div>
               </div>
-              <div className="grid gap-3 sm:grid-cols-2">
-                {detectedVars.map((key) => (
-                  <div key={key}>
-                    <label className="mb-1 block font-mono text-[12px] text-[#525252]">
-                      {`{{${key}}}`}
-                    </label>
-                    <input
-                      value={sampleValues[key] ?? ""}
-                      onChange={(e) =>
-                        setSampleValues((prev) => ({ ...prev, [key]: e.target.value }))
-                      }
-                      placeholder={key}
-                      className="h-8 w-full rounded-lg border border-[#171717]/12 bg-white px-2.5 text-[13px] text-[#171717] focus:border-[#1d4ed8] focus:outline-none"
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
+            )}
+          </div>
 
           {/* Assistant panel */}
           {assistantOpen && (
